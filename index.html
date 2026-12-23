@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vauclair Paysage</title>
+<meta name="claude:search" content="Site vitrine de démonstration pour un paysagiste fictif. On fait glisser une photo avant/après d'un jardin, on consulte les prestations, trois chantiers, le calendrier des travaux, puis on estime un budget et on remplit une demande de devis. Grands blocs arrondis et penchés, vert sapin, vert tilleul et rose dahlia. Landing page, site d'artisan, one-page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06170f);--ink:light-dark(#10291e,#eaf4e4);--mist:light-dark(#eef1ea,#15332a);--fir:light-dark(#0b2a1d,#124430);--lime:#cfe89a;--dark:#10291e;--pink:#d01f5a;--num:light-dark(#d01f5a,#ff7ba5);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}h1,h2{line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(42px,4.9vw,72px)}h2{font-size:clamp(34px,3.5vw,50px)}h3{font-size:25px;font-weight:500;line-height:1.25}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:12px}
+.fir :focus-visible{outline-color:#fff}
+.page{max-width:1600px;margin:auto;padding:0 16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+[data-s]{border-radius:48px}.ok [data-s]{border-radius:0;clip-path:var(--p)}
+.fir{background:var(--fir);color:#fff}.fir h1,.fir h2{color:var(--lime)}.lime{background:var(--lime);color:var(--dark)}.mist{background:var(--mist)}
+.ar{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+/* boutons et onglets : la forme est peinte par ::before, le contour de focus reste visible */
+.btn,.tab{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border:0;background:none;font:600 17px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.btn{padding:0 30px;color:#fff;--c:var(--pink);--ch:#a8154a;--cc:#7f0d36}
+.btn::before,.tab::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:29px;transition:clip-path .35s var(--ease),background .25s}
+.ok .btn::before,.ok .tab::before{border-radius:0;clip-path:var(--n)}
+.btn.deep{--c:light-dark(#10291e,#cfe89a);--ch:light-dark(#cfe89a,#fff);--cc:light-dark(#b4d273,#dfe6da);color:light-dark(#fff,#10291e);transition:color .25s}
+.btn:active::before{background:var(--cc)}
+.ok .btn:active::before{clip-path:var(--k)}
+@media(hover:hover){.btn:hover:not(:active)::before{background:var(--ch)}.ok .btn:hover:not(:active)::before{clip-path:var(--h)}.btn:hover .ar{transform:translateX(7px)}.btn.deep:hover{color:#10291e}.tab:hover{color:var(--dark)}.tab:hover::before{background:var(--lime)}.lk:hover{padding-left:12px;color:#fff;border-color:var(--lime)}.lk:hover .ar{transform:translateX(9px)}}
+.btn.deep:active{color:#10291e}
+.tab{padding:0 32px;font-weight:500;--c:var(--mist)}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px 0 4px}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;padding-left:12px;min-height:44px;letter-spacing:-.01em;white-space:nowrap}
+nav{display:flex;gap:0}nav .tab+.tab{margin-left:-4px}
+.r{display:flex;align-items:center;justify-content:flex-end;gap:26px;font-weight:500}
+.hero{display:grid;grid-template-columns:50fr 50fr;grid-template-rows:430px 198px;row-gap:12px}
+.t{grid-row:1/3;padding:58px 116px 50px 52px;display:flex;flex-direction:column;justify-content:space-between}
+.lk{display:flex;align-items:center;justify-content:space-between;min-height:74px;font-size:25px;font-weight:500;color:var(--lime);border-bottom:1px solid #cfe89a45;transition:padding .35s var(--ease),color .25s,border-color .25s}
+.lk .ar{width:24px;height:24px}
+.ba{--x:50%;position:relative;margin-left:-40px;overflow:hidden;background:var(--mist)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.bar svg{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px;transition:transform .3s var(--ease)}
+.ba input:active+.bar svg{transform:scale(.9)}.ba input:focus-visible+.bar svg{outline:4px solid var(--pink);border-radius:50%}
+.tag{position:absolute;bottom:24px;padding:7px 18px;border-radius:22px;background:#fff;color:var(--dark);font-weight:600;font-size:16px;pointer-events:none}
+.d{margin-left:-66px;padding:0 44px 0 100px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.d h2{font-size:clamp(27px,2.5vw,38px)}.d p{margin-top:6px;font-weight:500}
+.sv{display:grid;grid-template-columns:1fr 1.18fr;gap:7%;padding:72px 64px 110px 56px;align-items:center}
+.sv img{width:100%;aspect-ratio:54/51;object-fit:cover;display:block}
+.sv ul{list-style:none;margin:32px 0 0;padding:0}.sv li{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:90px;padding:12px 0;border-top:1px solid #10291e40}
+.sv li p{font-size:16px}.sv b{font-weight:500;flex:none;font-size:25px;white-space:nowrap}
+.pl{padding:56px 48px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-20px}
+.cards article{padding:10px 10px 74px}.cards img{width:100%;aspect-ratio:441/300;object-fit:cover;border-radius:64px;display:block}
+.cards h3{font-size:30px;font-weight:400;padding:28px 26px 4px}.cards p{padding:0 26px;font-weight:500}.cards .fir{color:var(--lime)}
+.cal{padding:98px 56px 56px;margin-top:20px}.cal .g{margin-top:44px;display:grid;gap:10px}
+.cal .g>div{display:grid;grid-template-columns:230px repeat(12,1fr);align-items:center;font-weight:500}
+.cal i{height:42px;border-radius:21px;margin-right:6px;background:light-dark(#10291e,#cfe89a)}.cal .g>div:nth-child(even) i{background:var(--pink)}
+.cal small{font-size:16px;text-align:center}.cal .now{font-weight:600;text-decoration:underline 3px var(--num);text-underline-offset:6px}
+ol{list-style:none;margin:36px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+ol li{counter-increment:s}ol li::before{content:counter(s);display:block;font-size:62px;line-height:1.1;color:var(--num);margin-bottom:8px}ol p{margin-top:6px}
+.st{padding:64px 48px}
+.q{display:grid;grid-template-columns:1fr 1.05fr;gap:40px 7%;padding:100px 56px 84px}
+.q .k{margin-top:40px;font-weight:500}#sum{display:block;font-size:clamp(38px,4.6vw,66px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;align-content:start}
+label{display:grid;gap:8px;font-weight:600;font-size:16px}.f{grid-column:1/-1}
+input:not([type=range]),select{font:17px Figtree,sans-serif;width:100%;height:56px;padding:0 20px;border:0;border-radius:22px;background:#fff;color:#10291e;color-scheme:light}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2310291e' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center/20px;padding-right:46px}
+form .btn{justify-self:start}
+#msg:not(:empty){padding:18px 22px;background:var(--lime);color:var(--dark);border-radius:26px}
+footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 48px;padding:32px 48px 48px;font-size:16px}
+@media(max-width:1180px){.r .tel{display:none}.tab{padding:0 22px}.d{padding-left:70px;padding-right:28px}}
+@media(max-width:960px){header{grid-template-columns:1fr auto}nav{grid-row:2;grid-column:1/-1}nav .tab{flex:1;padding:0 8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:0}.t{grid-row:auto;padding:44px 28px 78px;gap:34px}.ba,.d{margin-left:0}.ba{height:clamp(320px,62vw,520px);margin-top:-32px}.d{margin-top:12px;padding:34px 28px;flex-wrap:wrap}
+.sv,.q{grid-template-columns:minmax(0,1fr);padding:56px 28px 124px}.q{padding:84px 28px 56px}.sv img{max-width:520px}
+.cards{grid-template-columns:minmax(0,1fr);margin-top:0}.cards article{padding-bottom:62px}.cards img{border-radius:44px}
+.pl{padding:48px 12px 8px}.st{padding:52px 12px}ol{grid-template-columns:1fr 1fr;gap:30px 22px}
+.cal{padding:84px 24px 44px}.cal .g>div{grid-template-columns:repeat(12,1fr)}.cal span{grid-column:1/-1}.cal .g>div:last-child span{display:none}.cal i{height:34px;margin-right:3px}
+footer{grid-template-columns:minmax(0,1fr);padding:28px 12px 40px}}
+@media(max-width:560px){.logo{font-size:18px;padding-left:2px;gap:6px}.logo svg{width:28px}.r .btn{padding:0 18px;gap:7px;min-height:50px;font-size:16px}.tab{font-size:16px;min-height:52px}.lk{font-size:22px;min-height:66px}.sv li{align-items:flex-start;flex-direction:column;gap:4px;justify-content:center}.cal small{font-size:13px}form{grid-template-columns:minmax(0,1fr)}form .btn{justify-self:stretch}ol{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="a" viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6"/></symbol></svg>
+<div class="page">
+<header id="haut"><a class="logo" href="#haut"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 29V13" stroke="currentColor" stroke-width="3"/><path d="M15 17C3 17 2 8 2 3c9 0 13 5 13 14Z" fill="currentColor"/><path d="M15 21c0-9 5-13 13-13 0 8-4 13-13 13Z" fill="#d01f5a"/></svg>Vauclair Paysage</a>
+<nav aria-label="Navigation"><a class="tab" data-t="l" href="#prestations">Prestations</a><a class="tab" data-t="m" href="#chantiers">Chantiers</a><a class="tab" data-t="r" href="#calendrier">Calendrier</a></nav>
+<div class="r"><a class="tel" href="tel:+33261910042">02 61 91 00 42</a><a class="btn" href="#devis">Devis gratuit<svg class="ar"><use href="#a"/></svg></a></div></header>
+<main style="display:contents">
+<section class="hero">
+<div class="t fir" data-s="0,0 0,0 -80,0 0,0" data-m="0,0 0,0 0,-44 0,0" data-r="90"><h1>Votre jardin mérite mieux que des ronces</h1><div><a class="lk" href="#prestations">Voir les prestations<svg class="ar"><use href="#a"/></svg></a><a class="lk" href="#chantiers">Parcourir les chantiers<svg class="ar"><use href="#a"/></svg></a><a class="lk" href="#calendrier">Trouver le bon moment<svg class="ar"><use href="#a"/></svg></a></div></div>
+<div class="ba" id="ba" data-s="54,0 0,0 0,0 0,0" data-m="0,44 0,0 0,0 0,0" data-r="90"><img src="images/apres.jpg" alt="Après : pelouse, terrasse en pierre, massifs fleuris"><img id="old" src="images/avant.jpg" alt="Avant : le même jardin envahi de ronces et de gravats"><span class="tag" style="left:13%">Avant</span><span class="tag" style="right:7%">Après</span><input type="range" id="cut" min="0" max="100" value="50" aria-label="Comparer le jardin avant et après"><div class="bar"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M25 22 15 32l10 10M39 22l10 10-10 10" stroke="#10291e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="d mist" data-s="25,0 0,0 0,0 0,0" data-m="0,0 0,0 0,0 0,0" data-r="80"><div><h2>Devis gratuit, sur place</h2><p>Angers et 30 km autour</p></div><a class="btn deep" href="#devis">Estimer mon projet<svg class="ar"><use href="#a"/></svg></a></div>
+</section>
+<section class="sv lime" id="prestations" data-s="0,0 0,0 0,-70 0,0" data-m="0,0 0,0 0,-40 0,0" data-r="90"><img data-s="0,30 0,0 -40,0 46,-20" data-r="170" src="images/terrasse.jpg" alt="Terrasse en pierre claire avec une table en bois"><div><h2>Ce que nous faisons, et à partir de combien</h2><ul>
+<li><div><h3>Création de jardin</h3><p>Plan, terrassement, plantations, gazon et arrosage</p></div><b>dès 60 €/m²</b></li><li><div><h3>Terrasses et allées</h3><p>Pierre, pavés, bois ou gravier stabilisé</p></div><b>dès 110 €/m²</b></li><li><div><h3>Clôtures et haies</h3><p>Panneaux, grillage ou haie variée</p></div><b>dès 90 €/m</b></li><li><div><h3>Entretien régulier</h3><p>Tonte, taille, désherbage, déchets verts évacués</p></div><b>dès 60 €/passage</b></li></ul></div></section>
+<h2 class="pl" id="chantiers" style="padding-bottom:32px">Trois jardins récents</h2>
+<section class="cards" aria-label="Chantiers">
+<article class="mist" data-s="0,0 0,0 0,-30 0,0" data-r="72"><img src="images/apres.jpg" alt="Jardin avec pelouse, érable rouge et terrasse"><h3>Jardin familial</h3><p>320 m², 3 semaines, 24 500 €</p></article>
+<article class="lime" data-s="0,0 0,0 0,0 0,-30" data-r="72"><img src="images/allee.jpg" alt="Pas japonais en pierre dans une pelouse"><h3>Allée en pas japonais</h3><p>70 m², 6 jours, 8 900 €</p></article>
+<article class="fir" data-s="0,0 0,0 0,-30 0,0" data-r="72"><img src="images/fleurs.jpg" alt="Dahlias rouges et lavande devant une terrasse"><h3>Massif de dahlias</h3><p>25 m², 2 jours, 2 900 €</p></article></section>
+<section class="cal mist" id="calendrier" data-s="0,50 0,0 0,0 0,0" data-m="0,34 0,0 0,0 0,0" data-r="90"><h2>Le bon moment pour s'y mettre</h2><div class="g" id="cal"></div></section>
+<section class="st"><h2>Comment se passe un chantier</h2><ol><li><h3>La visite</h3><p>Nous mesurons, regardons le sol et l'exposition, et écoutons vos envies.</p></li><li><h3>Le plan et le devis</h3><p>Vous recevez un dessin et un prix détaillé, poste par poste.</p></li><li><h3>Les travaux</h3><p>Une seule équipe du début à la fin, et un terrain rangé chaque soir.</p></li><li><h3>Le suivi</h3><p>Nous repassons après la première saison vérifier la reprise.</p></li></ol></section>
+<section class="q fir" id="devis" data-s="0,0 0,50 0,0 0,0" data-m="0,0 0,34 0,0 0,0" data-r="90"><div><h2>Estimez votre budget, puis parlons-en</h2><p class="k" id="per"></p><output id="sum" for="type size"></output><p style="margin-top:10px">Le prix exact se fixe après la visite.</p></div>
+<form id="f"><label>Votre projet<select id="type"><option value="c">Création de jardin</option><option value="t">Terrasse ou allée</option><option value="h">Clôture ou haie</option><option value="e">Entretien régulier</option></select></label><label><span id="ul">Surface en m²</span><input id="size" type="number" inputmode="numeric" min="1" max="5000" value="120" required></label><label>Votre nom<input id="nom" autocomplete="name" required></label><label>Votre commune<input id="ville" autocomplete="address-level2" required></label><label class="f">Téléphone ou e-mail<input id="contact" required></label><button class="btn f">Demander un devis<svg class="ar"><use href="#a"/></svg></button><div class="f" id="msg" role="status"></div></form></section>
+</main>
+<footer><div><b>Vauclair Paysage</b><br>Angers et 30 km autour<br><a href="tel:+33261910042">02 61 91 00 42</a></div><div>Du lundi au vendredi, 8 h à 18 h<br>Le samedi sur rendez-vous</div><p>Site de démonstration. L'entreprise, les chantiers, les prix et les coordonnées sont fictifs, les photos sont des images générées.</p></footer>
+</div>
+<script>{
+const $=i=>document.getElementById(i),mq=matchMedia('(max-width:960px)');
+// tracé d'un polygone aux coins arrondis : même suite de commandes à chaque fois, donc animable en CSS
+const path=(pts,r)=>`path("${pts.map((c,i)=>{const p=pts[(i+3)%4],n=pts[(i+1)%4],q=Array.isArray(r)?r[i]:r,f=t=>{const L=Math.hypot(t[0]-c[0],t[1]-c[1])||1,k=Math.min(q,L/2)/L;return [c[0]+(t[0]-c[0])*k,c[1]+(t[1]-c[1])*k]},a=f(p),b=f(n),m=u=>[u[0]+(c[0]-u[0])*.56,u[1]+(c[1]-u[1])*.56],s=x=>x.map(z=>z.toFixed(1)).join(' ');return `${i?'L':'M'} ${s(a)} C ${s(m(a))} ${s(m(b))} ${s(b)}`}).join(' ')} Z")`;
+const draw=e=>{const w=e.offsetWidth,h=e.offsetHeight,S=(k,v)=>e.style.setProperty(k,v);if(!w)return;
+if(e.dataset.s){const o=((mq.matches&&e.dataset.m)||e.dataset.s).split(' ').map(x=>x.split(',').map(Number));S('--p',path([[0,0],[w,0],[w,h],[0,h]].map((c,i)=>[c[0]+o[i][0],c[1]+o[i][1]]),Math.min(+e.dataset.r,w*.32,h*.34)))}
+else if(e.dataset.t){const t=e.dataset.t,g=9,R=h/2;S('--n',path([[t=='l'?0:g,0],[t=='r'?w:w-(t=='m'?g:0),0],[t=='l'?w-g:w,h],[0,h]].map((c,i)=>t=='r'?[[0,0],[w,0],[w,h],[g,h]][i]:c),t=='l'?[R,10,10,R]:t=='r'?[10,R,R,10]:10))}
+else{const R=h/2,b=g=>path([[0,0],[w,0],[w-g,h],[0,h]],g?[R,R*.76,R*.7,R]:R);S('--n',b(0));S('--h',b(14));S('--k',b(21))}};
+const ro=new ResizeObserver(l=>l.forEach(x=>draw(x.target)));
+document.querySelectorAll('[data-s],.tab,.btn').forEach(e=>{draw(e);ro.observe(e)});mq.onchange=()=>document.querySelectorAll('[data-s]').forEach(draw);
+document.documentElement.classList.add('ok');
+$('cut').oninput=e=>$('ba').style.setProperty('--x',e.target.value+'%');
+const N=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'],now=new Date().getMonth();
+const C=[['Planter arbres et haies',[1,3],[10,12]],['Semer un gazon',[4,5],[9,10]],['Tailler les haies',[1,2],[9,12]],['Tondre',[3,11]],['Poser une terrasse',[3,11]]];
+const bars=()=>{const o=mq.matches?0:1;$('cal').innerHTML=C.map(([n,...b])=>`<div role="img" aria-label="${n} : ${b.map(([x,y])=>`de ${N[x-1]} à ${N[y-1]}`).join(', ')}"><span>${n}</span>${b.map(([x,y])=>`<i style="grid-column:${x+o}/${y+1+o};grid-row:${o?1:2}"></i>`).join('')}</div>`).join('')+`<div aria-hidden="true"><span></span>${N.map((m,i)=>`<small class="${i==now?'now':''}">${mq.matches?m[0]:m}</small>`).join('')}</div>`};
+bars();mq.addEventListener('change',bars);
+const P={c:[60,120,'Surface en m²','plantations comprises'],t:[110,190,'Surface en m²','fourniture et pose comprises'],h:[90,160,'Longueur en mètres','fourniture et pose comprises'],e:[.25,.45,'Surface en m²','par passage, déchets évacués']};
+const calc=()=>{const [a,b,u,t]=P[$('type').value],s=+$('size').value,e=$('type').value=='e';$('ul').textContent=u;if(!(s>0)){$('sum').textContent='Indiquez une taille';$('per').textContent='';return}
+const q=e?5:100,R=n=>Math.round(n/q)*q,F=n=>n.toLocaleString('fr-FR');$('sum').textContent=`${F(Math.max(e?60:q,R(a*s)))} à ${F(Math.max(e?90:2*q,R(b*s)))} €`;$('per').textContent=`${$('type').selectedOptions[0].text}, ${F(s)} ${u.endsWith('²')?'m²':'m'}, ${t}`};
+$('type').onchange=$('size').oninput=calc;calc();
+$('f').onsubmit=e=>{e.preventDefault();e.target.reset();calc();$('msg').textContent="Formulaire bien rempli. Ceci est une démonstration : rien n'a été envoyé. Sur votre site, la demande arriverait dans votre boîte mail."};
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
